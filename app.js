@@ -4,9 +4,11 @@ const userroutes = require("./routes/userroutes");
 const adminroutes = require("./routes/adminroutes");
 const errorhandler = require("./Middleware/errorhandler");
 const AppError = require("./utils/AppError");
+const cors = require("cors");
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 
 //routes
