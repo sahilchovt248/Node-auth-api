@@ -2,6 +2,7 @@ const express  = require("express");
 const authmiddleware = require("../Middleware/authmiddleware");
 const allowroles = require("../Middleware/rolemiddleware");
 const userModel  = require("../models/userModel");
+const admincontroller = require("../Controllers/admincontroller");
 
 const router = express.Router();
 
@@ -21,5 +22,16 @@ router.get("/users",authmiddleware,
        });
     }
 )
+
+ router.patch("/users/:id/role",authmiddleware,
+    allowroles(["admin"]), admincontroller.updaterole);
+
+    router.patch("/users/:id/block", authmiddleware,
+         allowroles(["admin"]), admincontroller.blockuser
+    );
+
+    router.delete("/users/:id/delete",authmiddleware,
+        allowroles(["admin"]), admincontroller.deleteuser
+    );
 
 module.exports = router;

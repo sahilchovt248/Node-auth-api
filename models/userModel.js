@@ -18,13 +18,28 @@ const [result] = await pool.query("INSERT INTO users(name,email,password,role) V
 }
 
 const getallusers = async() => {
-   const[rows] = await pool.query("SELECT id, name, email, role, created_at FROM users ORDER BY created_at DESC");
+   const[rows] = await pool.query("SELECT id, name, email, role, status, created_at FROM users ORDER BY created_at DESC");
    return rows;
+};
+
+const updaterole = async(id, role) => {
+    await pool.query("UPDATE users SET role = ? WHERE id = ?",[role, id]);
+};
+
+const blockuser = async(id) => {
+    await pool.query("UPDATE users SET status = false WHERE id = ?",[id]);
+};
+
+const deleteuser = async(id) => {
+    await pool.query("DELETE FROM users WHERE id = ?", [id]);
 };
 
 module.exports = {
     finduserbyEmail,
     finduserbyID,
     createuser,
-    getallusers
+    getallusers,
+    updaterole,
+    blockuser,
+    deleteuser
 };
